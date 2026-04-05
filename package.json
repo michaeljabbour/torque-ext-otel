@@ -1,0 +1,38 @@
+{
+  "name": "@torquedev/ext-otel",
+  "version": "0.1.0",
+  "description": "OpenTelemetry observability extension for Torque — spans, structured logging, request tracing",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js"
+  },
+  "scripts": {
+    "test": "node --experimental-vm-modules node_modules/.bin/jest --experimental-vm-modules 2>/dev/null || node --test test/otel.test.js"
+  },
+  "files": [
+    "index.js",
+    "handlers/"
+  ],
+  "keywords": [
+    "torque",
+    "opentelemetry",
+    "observability",
+    "tracing",
+    "logging"
+  ],
+  "author": "torquedev",
+  "license": "MIT",
+  "peerDependencies": {
+    "@torquedev/core": "*"
+  },
+  "peerDependenciesMeta": {
+    "@opentelemetry/api": {
+      "optional": true
+    }
+  },
+  "devDependencies": {},
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
