@@ -24,7 +24,8 @@
   "author": "torquedev",
   "license": "MIT",
   "peerDependencies": {
-    "@torquedev/core": "*"
+    "@torquedev/core": "*",
+    "@opentelemetry/api": "*"
   },
   "peerDependenciesMeta": {
     "@opentelemetry/api": {

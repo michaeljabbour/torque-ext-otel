@@ -22,9 +22,5 @@ export default function requestTracing() {
 
     res.setHeader('X-Request-Id', requestId);
     res.setHeader('X-Trace-Id', traceId);
-
-    // Also expose on ctx for downstream handlers
-    ctx.requestId = requestId;
-    ctx.traceId = traceId;
   };
 }
