@@ -24,6 +24,13 @@
   ],
   "author": "torquedev",
   "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/michaeljabbour/torque-ext-otel.git"
+  },
   "peerDependencies": {
     "@torquedev/core": "*",
     "@opentelemetry/api": "*"
