@@ -8,11 +8,12 @@
     ".": "./index.js"
   },
   "scripts": {
-    "test": "node --test test/otel.test.js"
+    "test": "node --test test/otel.test.js test/hooks.test.js"
   },
   "files": [
     "index.js",
-    "handlers/"
+    "handlers/",
+    "hooks/"
   ],
   "keywords": [
     "torque",
