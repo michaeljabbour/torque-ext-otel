@@ -4,9 +4,6 @@
  * Creates OpenTelemetry spans around Torque interface method calls.
  */
 
-// Active span storage keyed by a composite call key
-const activeSpans = new Map();
-
 /**
  * Build a stable key for the active-span map.
  * Uses bundle + method + requestId so concurrent calls don't collide.
@@ -17,12 +14,16 @@ function spanKey(ctx) {
 
 /**
  * Factory: returns a lifecycle object bound to the given tracer.
+ * Each instance gets its own activeSpans Map to prevent cross-instance contamination.
  *
  * @param {object} options
  * @param {object} options.tracer - OpenTelemetry-compatible tracer instance
  * @returns {{ beforeCall, afterCall, errorCall }}
  */
 function create({ tracer }) {
+  // Per-instance span storage — not shared across create() calls
+  const activeSpans = new Map();
+
   return {
     beforeCall(ctx) {
       const spanName = `interface:${ctx.bundle}.${ctx.method}`;
